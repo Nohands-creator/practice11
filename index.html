@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Галерея артефактов</title>
+  <meta name="description" content="Интерактивная коллекция изображений с категориями и избранным.">
+  <meta name="keywords" content="галерея, артефакты, изображения">
+  <meta property="og:title" content="Галерея артефактов">
+  <meta property="og:description" content="Создайте собственную коллекцию.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.min.css">
+  <script defer src="./script.min.js"></script>
+</head>
+<body>
+  <header><h1>Галерея артефактов</h1><p>Создайте собственную коллекцию</p></header>
+  <main>
+    <form id="add-form" novalidate>
+      <label>Название<input id="artifact-title" required></label>
+      <label>Категория<input id="artifact-category" required></label>
+      <label>URL изображения<input id="artifact-image" required></label>
+      <button>Добавить артефакт</button>
+    </form>
+    <p id="banner" role="alert" hidden>Заполните все поля!</p>
+    <label class="search">Поиск по категории<input id="search-input" type="search"></label>
+    <nav id="category-tabs" aria-label="Категории"><button id="all-btn">Все категории</button></nav>
+    <div class="controls"><p>Артефактов: <span id="counter">0</span></p><button id="favorites-btn" aria-pressed="false">☆ Только избранные</button><button id="theme-btn">Тёмная тема</button></div>
+    <section id="gallery" aria-label="Коллекция"></section>
+    <p id="empty" hidden>Нет подходящих карточек.</p>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title"><button id="close-modal">Закрыть</button><img id="modal-image" src="./images/castle.webp" alt="Артефакт" width="800" height="480"><h2 id="modal-title">Артефакт</h2><p id="modal-category"></p></dialog>
+</body>
+</html>
